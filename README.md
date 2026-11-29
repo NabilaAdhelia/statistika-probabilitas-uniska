@@ -79,3 +79,37 @@ Link: https://www.kaggle.com/datasets/spscientist/students-performance-in-exams
 - **Keterbatasan:** nilai acuan adalah patokan asumsi, data observasional dari satu sumber publik, dan uji satu sampel tidak menjelaskan penyebab.
 
 **Notebook:** [Milestone4_OneSample_StudentsPerformance_NabilaAdhelia.ipynb](https://github.com/NabilaAdhelia/statistika-probabilitas-uniska/blob/main/Milestone4_OneSample_StudentsPerformance_NabilaAdhelia.ipynb)
+
+## Milestone 5: Uji Dua Sampel & Chi-Square
+
+**Dataset:** Students Performance (1.000 siswa)
+
+**Pertanyaan bisnis:** apakah ada kesenjangan kinerja antar kelompok siswa, dan faktor apa yang berkaitan dengannya? Semua uji dua sisi, α = 0,05, dengan koreksi Holm untuk 5 uji utama.
+
+### Ringkasan Hasil
+| Uji | Hasil | Efek | Bermakna praktis? |
+|---|---|---|---|
+| math ~ lunch (Welch t) | standard 70,03 vs free/reduced 58,92; selisih 11,11 poin, CI [9,21; 13,01], p = 5,54×10⁻²⁸ | d = 0,78 | Ya |
+| reading ~ gender (Welch t) | perempuan 72,61 vs laki-laki 65,47; selisih 7,14 poin, CI [5,38; 8,89], p = 4,38×10⁻¹⁵ | d = 0,50 | Ya |
+| Lulus math (≥ 70) ~ lunch (z dua proporsi) | 49,9% vs 24,5%; selisih 25,4 pp, CI [19,3; 31,1], p = 5,11×10⁻¹⁵ | RR = 2,04; OR = 3,07; h = 0,53 | Ya |
+| parent_edu × lunch (χ²) | χ²(5) = 1,11, p = 0,953; tidak ada sel residual > 1,96 | V = 0,033 | Tidak |
+| reading vs writing (paired t) | selisih 1,11 poin, CI [0,83; 1,40], p = 1,71×10⁻¹⁴ | d_z = 0,25 | Tidak |
+
+- **Asumsi dan uji cadangan:** Levene, Shapiro, QQ-plot, expected count. Mann-Whitney, Fisher exact, dan Wilcoxon memberi kesimpulan yang sama dengan uji utama.
+- **Desain berpasangan:** uji independen yang salah memberi p = 0,094, sedangkan paired t memberi p = 1,71×10⁻¹⁴ (SE 4,7× lebih kecil karena r = 0,955).
+- **Koreksi Holm:** empat uji tetap signifikan, chi-square tetap tidak signifikan.
+- **Confounder:** selisih math antar lunch bertahan setelah stratifikasi menurut pendidikan orang tua (11,21), test prep (11,21), dan gender (11,00). Pendidikan orang tua tidak berhubungan dengan lunch, tetapi hasil tetap berupa asosiasi, bukan kausalitas.
+- **Keterbatasan:** data observasional, hipotesis dari eksplorasi data yang sama, confounder tak terukur mungkin ada.
+
+**Notebook:** [Milestone5_TwoSample_ChiSquare_StudentsPerformance_NabilaAdhelia.ipynb](https://github.com/NabilaAdhelia/statistika-probabilitas-uniska/blob/main/Milestone5_TwoSample_ChiSquare_StudentsPerformance_NabilaAdhelia.ipynb)
+
+## Ringkasan Temuan Milestone 1–5
+
+| Milestone | Topik | Temuan utama |
+|---|---|---|
+| 1 | EDA | Data bersih, distribusi simetris. Skor lebih tinggi pada siswa dengan test prep dan lunch standard. Reading–writing berkorelasi 0,955. |
+| 3 | Sampling & CI | Test prep berkaitan dengan skor writing +9,91 poin (CI Welch [8,10; 11,72], d = 0,69). Power 88% untuk MDE 3 poin. Rekomendasi: SHIP. |
+| 4 | Uji satu sampel | Math di bawah KKM 70 (66,09; p = 5,15×10⁻¹⁶); jangkauan test prep di bawah target 40% (35,8%) tetapi kecil secara praktis; median writing tidak berbeda dari 70 (sign test p = 0,0824). |
+| 5 | Uji dua sampel & χ² | Kesenjangan math antar lunch paling besar (11,11 poin, d = 0,78) dan bertahan setelah stratifikasi; perempuan unggul di reading (7,14 poin); pendidikan orang tua tidak berhubungan dengan lunch. |
+
+**Benang merah:** tipe lunch dan test prep konsisten berkaitan dengan skor yang lebih tinggi di berbagai analisis, tetapi semuanya bersifat asosiasi
