@@ -56,3 +56,26 @@ Link: https://www.kaggle.com/datasets/spscientist/students-performance-in-exams
 - **Catatan risiko:** data observasional (bukan bukti kausal), faktor pengganggu belum dikendalikan, analisis baru pada skor writing.
 
 **Notebook:** [Milestone3_Sampling_CI_StudentsPerformance.ipynb](https://github.com/NabilaAdhelia/statistika-probabilitas-uniska/blob/main/Milestone3_Sampling_CI_StudentsPerformance.ipynb)
+
+## Milestone 4: Uji Hipotesis Satu Sampel
+
+**Dataset:** Students Performance (1.000 siswa)
+
+**Pertanyaan bisnis:** apakah kinerja siswa dan jangkauan program test preparation sudah memenuhi target sekolah? Arah uji ditetapkan sebelum uji dijalankan, berdasarkan pertanyaan keputusan, bukan berdasarkan data. Taraf signifikansi α = 0,05.
+
+### Rencana Uji
+| Uji | Kolom | Acuan | Sumber acuan | H₁ (arah) |
+|---|---|---|---|---|
+| Mean (t-test) | math | μ₀ = 70 | KKM 70 (patokan umum sekolah) | μ < 70 (one-sided) |
+| Proporsi (z-test) | test_prep = completed | p₀ = 0,40 | Target jangkauan program (asumsi) | p < 0,40 (one-sided) |
+| Median (sign test) | writing | median₀ = 70 | Titik "cukup baik", sama dengan KKM | median ≠ 70 (two-sided) |
+
+### Ringkasan Hasil
+- **Mean math vs 70:** rata-rata 66,09 (selisih −3,91 poin), t(999) = −8,16, p = 5,15×10⁻¹⁶, CI 95% [65,15; 67,03], Cohen's d = −0,26. H₀ ditolak. Wilcoxon memberi kesimpulan sama. Selisih melewati ambang praktis 3 poin, tetapi effect size kecil.
+- **Proporsi test prep vs 40%:** p̂ = 35,8% (selisih −4,2 poin persentase), z = −2,71, p = 0,0034 (exact binomial p = 0,0035), CI Wilson 95% [32,9%; 38,8%], Cohen's h = −0,09. H₀ ditolak. Signifikan secara statistik tetapi selisih masih di bawah ambang praktis 5 poin persentase.
+- **Median writing vs 70:** median 69,0 (selisih −1,0 poin). Sign test p = 0,0824 (456 dari 967 siswa di atas 70), CI bootstrap median [68,0; 70,0]. Gagal tolak H₀. Wilcoxon memberi p = 0,0012, tetapi mengasumsikan distribusi simetris sedangkan writing miring ke kiri, sehingga sign test dipakai sebagai kesimpulan utama.
+- **Arah uji:** simulasi menunjukkan memilih arah setelah melihat data menaikkan false positive dari sekitar 5% menjadi sekitar 10%.
+- **Kesimpulan praktis:** math adalah satu-satunya area yang signifikan sekaligus melewati ambang praktis (efek kecil). Jangkauan test prep sedikit di bawah target, tidak mendesak. Writing sesuai acuan.
+- **Keterbatasan:** nilai acuan adalah patokan asumsi, data observasional dari satu sumber publik, dan uji satu sampel tidak menjelaskan penyebab.
+
+**Notebook:** [Milestone4_OneSample_StudentsPerformance_NabilaAdhelia.ipynb](https://github.com/NabilaAdhelia/statistika-probabilitas-uniska/blob/main/Milestone4_OneSample_StudentsPerformance_NabilaAdhelia.ipynb)
